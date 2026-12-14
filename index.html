@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Legendary US motorcycle roads · deep-dive guides</title><meta name="description" content="Deep-dive riding guides for 10 legendary US motorcycle roads: routes, seasons, base towns, stays, food and distances from Oklahoma.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="map.css">
+<style>:root{--ink:#1d1b19;--mute:#5f5a54;--line:#e6e0d8;--bg:#faf7f2;--card:#fff;--accent:#8a3a1f;--accent2:#5e2a16;--sand:#f1e9dc;--warn:#b4381e;--warnbg:#fbece7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent2)}
+.rhero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#241b17}
+.rhero.big{min-height:56vh}
+.rhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rhero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.78) 100%)}
+.rhero .in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:60px 20px 30px;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.eyebrow2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:8px 0 10px}
+.rhero p{margin:0 0 6px;font-size:18px;max-width:38em}
+.rhero .where{font-size:15px;opacity:.9}
+.credit{max-width:1080px;margin:4px auto 0;padding:0 20px;font-size:11.5px;color:var(--mute)}
+.credit a{color:var(--mute)}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,247,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:8px}
+nav .in{max-width:1080px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 12px}
+nav a{white-space:nowrap;padding:12px 9px;font-size:14px;text-decoration:none;color:var(--mute)}
+nav a:hover,nav a.cur{color:var(--accent)}
+nav a.cur{font-weight:700;border-bottom:3px solid var(--accent)}
+main,.wrap{max-width:1080px;margin:0 auto;padding:8px 20px 20px}
+main{padding-bottom:56px}
+section{padding-top:32px}
+h2{font-size:26px;margin:0 0 14px}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--mute);font-size:14.5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin-top:0}
+.facts .lab{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.facts .fv{font-size:15.5px;font-weight:600;margin-top:4px}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.warn strong{color:var(--warn)}
+dl.kv{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;margin:12px 0}
+dl.kv dt{font-weight:700;color:var(--accent2)}
+dl.kv dd{margin:0}
+@media(max-width:600px){dl.kv{grid-template-columns:1fr;gap:2px}dl.kv dd{margin-bottom:8px}}
+.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pc .ph{display:block;position:relative;aspect-ratio:3/2;background:var(--sand);overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .ph.noimg{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#efe3cf,#e0cfb0);color:#6e5430;text-align:center;padding:12px;text-decoration:none;font-weight:600}
+.pc .pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h4{margin:0;font-size:16.5px;line-height:1.25}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pc .meta:empty{display:none}
+.tier{display:inline-block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;background:var(--sand);border-radius:6px;padding:1px 7px;color:var(--accent2);font-weight:600}
+.pr{font-size:13px;color:var(--accent2);font-weight:600}
+.pr.so{color:var(--mute);font-weight:500}
+.pc .d{font-size:14px;color:#3b3b3b;margin:0}
+.pc .cap{font-size:12px;color:var(--mute);font-style:italic;margin:0}
+.pc .vl{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;word-break:break-all}
+.pc .vl a{color:var(--accent2);text-decoration:none;border-bottom:1px solid currentColor}
+.pc .cr{font-size:11px;color:var(--mute);line-height:1.3}
+.pc .cr a{color:var(--mute)}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.roadcards{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.rc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.rc img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.rc .pb{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rc h3{margin:0;font-size:19px}
+.rc h3 a{text-decoration:none;color:var(--ink)}
+.rc .d{font-size:14px;color:var(--mute);margin:0}
+dl.mini{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0;font-size:14px}
+dl.mini dt{color:var(--mute)}
+dl.mini dd{margin:0}
+.hl{font-size:13.5px;color:var(--accent2);margin:2px 0 6px}
+.btn{margin-top:auto;align-self:flex-start;background:var(--accent);color:#fff!important;text-decoration:none;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--sand)}
+.pairs a{margin-right:12px}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+ul.src{padding-left:18px;font-size:14.5px}
+footer{max-width:1080px;margin:0 auto;padding:20px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+</style></head><body><header class="rhero big"><img src="img/million-dollar-highway.webp" alt="Million Dollar Highway, Colorado"><div class="in"><div class="eyebrow">Moto gang · deep-dive guides</div><h1>10 legendary US motorcycle roads</h1><p>Route, season, closures, base towns, stays and food for each road from the bucket-list reel, plus how far each is from Edmond, Oklahoma.</p></div></header><div class="credit">Photo: Reinhard Schön, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Million_Dollar_Highway_10_2006_09_13.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div><nav><div class="in"><a href="index.html">Overview</a><a href="roads/tail-of-the-dragon.html">1. Tail of the Dragon</a><a href="roads/blue-ridge-parkway.html">2. Blue Ridge Parkway</a><a href="roads/beartooth-highway.html">3. Beartooth Highway</a><a href="roads/million-dollar-highway.html">4. Million Dollar Highway</a><a href="roads/pacific-coast-highway.html">5. Pacific Coast Highway</a><a href="roads/cherohala-skyway.html">6. Cherohala Skyway</a><a href="roads/lolo-pass.html">7. Lolo Pass (US 12)</a><a href="roads/utah-scenic-byway.html">8. Utah Scenic Byway 12</a><a href="roads/twisted-sisters.html">9. The Twisted Sisters</a><a href="roads/iron-mountain-road.html">10. Iron Mountain Road</a></div></nav><main><section id="map"><h2>Where the roads are</h2><div class="rm" data-src="route.geojson"></div></section><section id="roads"><h2>The roads</h2><div class="grid roadcards"><article class="rc"><a href="roads/tail-of-the-dragon.html"><img src="img/tail-of-the-dragon.webp" alt="Tail of the Dragon" loading="lazy"></a><div class="pb"><div class="eyebrow2">#1 in the reel</div><h3><a href="roads/tail-of-the-dragon.html">Tail of the Dragon</a></h3><p class="d">US 129 at Deals Gap, NC/TN border</p>
+<dl class="mini"><dt>Distance</dt><dd>11.5 mi</dd><dt>Best</dt><dd>April through October is the prime season (tailofthedragon.</dd><dt>Base</dt><dd>Robbinsville, NC (or right at Deals Gap)</dd><dt>From Edmond</dt><dd>918 mi</dd></dl>
+<p class="hl">318 curves in 11 miles · Rider resorts right at Deals Gap · Pairs with Cherohala Skyway</p><a class="btn" href="roads/tail-of-the-dragon.html">Open guide</a></div></article><article class="rc"><a href="roads/blue-ridge-parkway.html"><img src="img/blue-ridge-parkway.webp" alt="Blue Ridge Parkway" loading="lazy"></a><div class="pb"><div class="eyebrow2">#2 in the reel</div><h3><a href="roads/blue-ridge-parkway.html">Blue Ridge Parkway</a></h3><p class="d">Rockfish Gap, VA to Cherokee, NC</p>
+<dl class="mini"><dt>Distance</dt><dd>469 mi</dd><dt>Best</dt><dd>Spring through fall.</dd><dt>Base</dt><dd>Asheville, NC (mid-route) or Blowing Rock, NC</dd><dt>From Edmond</dt><dd>984 mi</dd></dl>
+<p class="hl">469 miles, no stop lights · Linn Cove Viaduct · Asheville food and beer scene</p><a class="btn" href="roads/blue-ridge-parkway.html">Open guide</a></div></article><article class="rc"><a href="roads/beartooth-highway.html"><img src="img/beartooth-highway.webp" alt="Beartooth Highway" loading="lazy"></a><div class="pb"><div class="eyebrow2">#3 in the reel</div><h3><a href="roads/beartooth-highway.html">Beartooth Highway</a></h3><p class="d">US 212, Red Lodge to Cooke City, MT (via Wyoming)</p>
+<dl class="mini"><dt>Distance</dt><dd>64 mi</dd><dt>Best</dt><dd>Generally the Friday of Memorial Day weekend through mid-October, weather permitting (MDT).</dd><dt>Base</dt><dd>Red Lodge, MT</dd><dt>From Edmond</dt><dd>1,209 mi</dd></dl>
+<p class="hl">10,947-ft Beartooth Pass · Yellowstone northeast entrance · Chief Joseph Scenic Byway loop</p><a class="btn" href="roads/beartooth-highway.html">Open guide</a></div></article><article class="rc"><a href="roads/million-dollar-highway.html"><img src="img/million-dollar-highway.webp" alt="Million Dollar Highway" loading="lazy"></a><div class="pb"><div class="eyebrow2">#4 in the reel</div><h3><a href="roads/million-dollar-highway.html">Million Dollar Highway</a></h3><p class="d">US 550, Ouray to Silverton, CO</p>
+<dl class="mini"><dt>Distance</dt><dd>32 mi</dd><dt>Best</dt><dd>Summer and fall.</dd><dt>Base</dt><dd>Ouray, CO (or Silverton)</dd><dt>From Edmond</dt><dd>805 mi</dd></dl>
+<p class="hl">Red Mountain Pass 11,018 ft · Ouray hot springs · San Juan Skyway loop</p><a class="btn" href="roads/million-dollar-highway.html">Open guide</a></div></article><article class="rc"><a href="roads/pacific-coast-highway.html"><img src="img/pacific-coast-highway.webp" alt="Pacific Coast Highway (CA 1)" loading="lazy"></a><div class="pb"><div class="eyebrow2">#5 in the reel</div><h3><a href="roads/pacific-coast-highway.html">Pacific Coast Highway (CA 1)</a></h3><p class="d">Big Sur coast, California (Carmel to San Simeon)</p>
+<dl class="mini"><dt>Distance</dt><dd>70 mi (Big Sur scenic section)</dd><dt>Best</dt><dd>Rideable year-round; late September to October is often cited as best.</dd><dt>Base</dt><dd>Carmel-by-the-Sea, CA (north) or Cambria / San Simeon (south)</dd><dt>From Edmond</dt><dd>1,581 mi</dd></dl>
+<p class="hl">Bixby Creek Bridge · Big Sur cliffs and redwoods · Carmel dining</p><a class="btn" href="roads/pacific-coast-highway.html">Open guide</a></div></article><article class="rc"><a href="roads/cherohala-skyway.html"><img src="img/cherohala-skyway.webp" alt="Cherohala Skyway" loading="lazy"></a><div class="pb"><div class="eyebrow2">#6 in the reel</div><h3><a href="roads/cherohala-skyway.html">Cherohala Skyway</a></h3><p class="d">Tellico Plains, TN to Robbinsville, NC</p>
+<dl class="mini"><dt>Distance</dt><dd>43 mi (published)</dd><dt>Best</dt><dd>Spring through fall; fall color late September to October.</dd><dt>Base</dt><dd>Tellico Plains, TN or Robbinsville, NC</dd><dt>From Edmond</dt><dd>877 mi</dd></dl>
+<p class="hl">43 miles of ridge-top sweepers · No services: fuel up first · Pairs with the Dragon</p><a class="btn" href="roads/cherohala-skyway.html">Open guide</a></div></article><article class="rc"><a href="roads/lolo-pass.html"><img src="img/lolo-pass.webp" alt="Lolo Pass (US 12)" loading="lazy"></a><div class="pb"><div class="eyebrow2">#7 in the reel</div><h3><a href="roads/lolo-pass.html">Lolo Pass (US 12)</a></h3><p class="d">US 12, Kooskia, ID to Lolo, MT</p>
+<dl class="mini"><dt>Distance</dt><dd>136 mi</dd><dt>Best</dt><dd>Summer, roughly June to September.</dd><dt>Base</dt><dd>Missoula, MT (east end) or Lowell / Kooskia, ID</dd><dt>From Edmond</dt><dd>1,551 mi</dd></dl>
+<p class="hl">136 miles of river curves · Lochsa Lodge mid-route · Lolo Pass Visitor Center</p><a class="btn" href="roads/lolo-pass.html">Open guide</a></div></article><article class="rc"><a href="roads/utah-scenic-byway.html"><img src="img/utah-scenic-byway.webp" alt="Utah Scenic Byway 12" loading="lazy"></a><div class="pb"><div class="eyebrow2">#8 in the reel</div><h3><a href="roads/utah-scenic-byway.html">Utah Scenic Byway 12</a></h3><p class="d">US 89 near Panguitch to SR 24 near Torrey, UT</p>
+<dl class="mini"><dt>Distance</dt><dd>123 mi</dd><dt>Best</dt><dd>Late spring through fall.</dd><dt>Base</dt><dd>Torrey, UT or Escalante / Boulder, UT</dd><dt>From Edmond</dt><dd>1,026 mi</dd></dl>
+<p class="hl">The Hogback ridge · Bryce Canyon and Capitol Reef · Assumption: Scenic Byway 12</p><a class="btn" href="roads/utah-scenic-byway.html">Open guide</a></div></article><article class="rc"><a href="roads/twisted-sisters.html"><img src="img/twisted-sisters.webp" alt="The Twisted Sisters" loading="lazy"></a><div class="pb"><div class="eyebrow2">#9 in the reel</div><h3><a href="roads/twisted-sisters.html">The Twisted Sisters</a></h3><p class="d">RM 335, 336 and 337, Texas Hill Country, around Leakey</p>
+<dl class="mini"><dt>Distance</dt><dd>99 mi loop</dd><dt>Best</dt><dd>Spring (March to May) and fall (September to November).</dd><dt>Base</dt><dd>Leakey, TX</dd><dt>From Edmond</dt><dd>510 mi</dd></dl>
+<p class="hl">~100-mile loop from Leakey · Closest road to Edmond (510 mi) · Spring and fall riding</p><a class="btn" href="roads/twisted-sisters.html">Open guide</a></div></article><article class="rc"><a href="roads/iron-mountain-road.html"><img src="img/iron-mountain-road.webp" alt="Iron Mountain Road" loading="lazy"></a><div class="pb"><div class="eyebrow2">#10 in the reel</div><h3><a href="roads/iron-mountain-road.html">Iron Mountain Road</a></h3><p class="d">US 16A, Custer State Park to Mount Rushmore / Keystone, SD</p>
+<dl class="mini"><dt>Distance</dt><dd>17 mi</dd><dt>Best</dt><dd>Spring through fall.</dd><dt>Base</dt><dd>Keystone, SD or Custer, SD</dd><dt>From Edmond</dt><dd>863 mi</dd></dl>
+<p class="hl">Pigtail bridges and Rushmore tunnels · Needles Highway nearby · Custer State Park lodges</p><a class="btn" href="roads/iron-mountain-road.html">Open guide</a></div></article></div></section><section id="compare"><h2>At a glance</h2><div class="tw"><table><thead><tr><th>#</th><th>Road</th><th>Distance</th><th>Best months</th><th>Base town</th><th>From Edmond</th></tr></thead><tbody><tr><td>1</td><td><a href="roads/tail-of-the-dragon.html">Tail of the Dragon</a></td><td>11.5 mi</td><td>Apr–Jun, mid-Sep–Oct</td><td>Robbinsville, NC (or right at Deals Gap)</td><td>918 mi</td></tr><tr><td>2</td><td><a href="roads/blue-ridge-parkway.html">Blue Ridge Parkway</a></td><td>469 mi</td><td>Spring–fall; Oct color</td><td>Asheville, NC (mid-route) or Blowing Rock, NC</td><td>984 mi</td></tr><tr><td>3</td><td><a href="roads/beartooth-highway.html">Beartooth Highway</a></td><td>64 mi</td><td>Jul–Sep (opens late May)</td><td>Red Lodge, MT</td><td>1,209 mi</td></tr><tr><td>4</td><td><a href="roads/million-dollar-highway.html">Million Dollar Highway</a></td><td>32 mi</td><td>Summer–fall</td><td>Ouray, CO (or Silverton)</td><td>805 mi</td></tr><tr><td>5</td><td><a href="roads/pacific-coast-highway.html">Pacific Coast Highway (CA 1)</a></td><td>70 mi (Big Sur scenic section)</td><td>Year-round; late Sep–Oct</td><td>Carmel-by-the-Sea, CA (north) or Cambria / San Simeon (south)</td><td>1,581 mi</td></tr><tr><td>6</td><td><a href="roads/cherohala-skyway.html">Cherohala Skyway</a></td><td>43 mi (published)</td><td>Spring–fall</td><td>Tellico Plains, TN or Robbinsville, NC</td><td>877 mi</td></tr><tr><td>7</td><td><a href="roads/lolo-pass.html">Lolo Pass (US 12)</a></td><td>136 mi</td><td>Jun–Sep</td><td>Missoula, MT (east end) or Lowell / Kooskia, ID</td><td>1,551 mi</td></tr><tr><td>8</td><td><a href="roads/utah-scenic-byway.html">Utah Scenic Byway 12</a></td><td>123 mi</td><td>Late spring–fall</td><td>Torrey, UT or Escalante / Boulder, UT</td><td>1,026 mi</td></tr><tr><td>9</td><td><a href="roads/twisted-sisters.html">The Twisted Sisters</a></td><td>99 mi loop</td><td>Mar–May, Sep–Nov</td><td>Leakey, TX</td><td>510 mi</td></tr><tr><td>10</td><td><a href="roads/iron-mountain-road.html">Iron Mountain Road</a></td><td>17 mi</td><td>Spring–fall</td><td>Keystone, SD or Custer, SD</td><td>863 mi</td></tr></tbody></table></div></section><section id="top"><h2>Top picks across all 10</h2><div class="grid">
+<div class="card"><h3>Closest to home</h3><p>Twisted Sisters, about 510 mi from Edmond, a long day's ride. Then Million Dollar Highway / Ouray (805 mi) and Iron Mountain Road (863 mi).</p></div>
+<div class="card"><h3>Best combined trips</h3><p>Dragon + Cherohala (+ BRP south end) from Robbinsville or Tellico Plains. Iron Mountain + Needles + Wildlife Loop in the Black Hills. Million Dollar Highway + San Juan Skyway, with Byway 12 reachable via Moab. Beartooth + Chief Joseph + Yellowstone.</p></div>
+<div class="card"><h3>Best rider bases</h3><p>Two Wheel Inn and Lodge at Tellico (motorcycle garages), Deal's Gap Motorcycle Resort (on the Dragon), Leakey Inn (motorcycle-friendly), Lochsa Lodge (on US 12).</p></div>
+<div class="card"><h3>Season watch-outs</h3><p>Beartooth opens about late May and closes mid-October. BRP and Iron Mountain / Needles have winter closures. Lolo Pass and Boulder Mountain get snow fall through spring. Big Sur has slide-related one-way controls.</p></div>
+<div class="card"><h3>Fly-in picks</h3><p>Missoula (6 mi to town) for Lolo, Monterey (8 mi to Carmel) for Big Sur, Asheville (15 mi), Rapid City (29 mi to Keystone), Montrose (31 mi to Ouray).</p></div>
+<div class="card"><h3>Splurge stays</h3><p>Post Ranch Inn and Alila Ventana (Big Sur), L'Auberge Carmel, Omni Grove Park Inn (Asheville), Beaumont Hotel (Ouray), Historic Tapoco Lodge, State Game Lodge (Custer State Park).</p></div>
+</div></section></main><footer><p>Research guide for a private riding group. Nothing is booked. Prices are estimates with source and date seen, not quotes. Distances are computed with OSRM or measured from OpenStreetMap route geometry. Check current road conditions before riding.</p></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="map.js"></script></body></html>

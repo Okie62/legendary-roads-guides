@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lolo Pass (US 12) · Legendary Roads guide</title><meta name="description" content="Deep-dive riding guide to Lolo Pass (US 12): route, season, stays, food and nearby roads.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../map.css">
+<style>:root{--ink:#1d1b19;--mute:#5f5a54;--line:#e6e0d8;--bg:#faf7f2;--card:#fff;--accent:#8a3a1f;--accent2:#5e2a16;--sand:#f1e9dc;--warn:#b4381e;--warnbg:#fbece7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent2)}
+.rhero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#241b17}
+.rhero.big{min-height:56vh}
+.rhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rhero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.78) 100%)}
+.rhero .in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:60px 20px 30px;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.eyebrow2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:8px 0 10px}
+.rhero p{margin:0 0 6px;font-size:18px;max-width:38em}
+.rhero .where{font-size:15px;opacity:.9}
+.credit{max-width:1080px;margin:4px auto 0;padding:0 20px;font-size:11.5px;color:var(--mute)}
+.credit a{color:var(--mute)}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,247,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:8px}
+nav .in{max-width:1080px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 12px}
+nav a{white-space:nowrap;padding:12px 9px;font-size:14px;text-decoration:none;color:var(--mute)}
+nav a:hover,nav a.cur{color:var(--accent)}
+nav a.cur{font-weight:700;border-bottom:3px solid var(--accent)}
+main,.wrap{max-width:1080px;margin:0 auto;padding:8px 20px 20px}
+main{padding-bottom:56px}
+section{padding-top:32px}
+h2{font-size:26px;margin:0 0 14px}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--mute);font-size:14.5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin-top:0}
+.facts .lab{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.facts .fv{font-size:15.5px;font-weight:600;margin-top:4px}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.warn strong{color:var(--warn)}
+dl.kv{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;margin:12px 0}
+dl.kv dt{font-weight:700;color:var(--accent2)}
+dl.kv dd{margin:0}
+@media(max-width:600px){dl.kv{grid-template-columns:1fr;gap:2px}dl.kv dd{margin-bottom:8px}}
+.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pc .ph{display:block;position:relative;aspect-ratio:3/2;background:var(--sand);overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .ph.noimg{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#efe3cf,#e0cfb0);color:#6e5430;text-align:center;padding:12px;text-decoration:none;font-weight:600}
+.pc .pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h4{margin:0;font-size:16.5px;line-height:1.25}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pc .meta:empty{display:none}
+.tier{display:inline-block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;background:var(--sand);border-radius:6px;padding:1px 7px;color:var(--accent2);font-weight:600}
+.pr{font-size:13px;color:var(--accent2);font-weight:600}
+.pr.so{color:var(--mute);font-weight:500}
+.pc .d{font-size:14px;color:#3b3b3b;margin:0}
+.pc .cap{font-size:12px;color:var(--mute);font-style:italic;margin:0}
+.pc .vl{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;word-break:break-all}
+.pc .vl a{color:var(--accent2);text-decoration:none;border-bottom:1px solid currentColor}
+.pc .cr{font-size:11px;color:var(--mute);line-height:1.3}
+.pc .cr a{color:var(--mute)}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.roadcards{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.rc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.rc img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.rc .pb{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rc h3{margin:0;font-size:19px}
+.rc h3 a{text-decoration:none;color:var(--ink)}
+.rc .d{font-size:14px;color:var(--mute);margin:0}
+dl.mini{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0;font-size:14px}
+dl.mini dt{color:var(--mute)}
+dl.mini dd{margin:0}
+.hl{font-size:13.5px;color:var(--accent2);margin:2px 0 6px}
+.btn{margin-top:auto;align-self:flex-start;background:var(--accent);color:#fff!important;text-decoration:none;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--sand)}
+.pairs a{margin-right:12px}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+ul.src{padding-left:18px;font-size:14.5px}
+footer{max-width:1080px;margin:0 auto;padding:20px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+</style></head><body><header class="rhero"><img src="../img/lolo-pass.webp" alt="Lolo Pass (US 12)"><div class="in"><div class="eyebrow">Legendary road 7 of 10</div><h1>Lolo Pass (US 12)</h1><p>Mile after mile of river curves along the Lochsa, then over Lolo Pass into Montana.</p><p class="where">US 12, Kooskia, ID to Lolo, MT</p></div></header>
+<div class="credit">Photo: the Lochsa River, which US 12 follows. Original uploader was John.paul.james at en.wikipedia, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Lochsa_River.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div><nav><div class="in"><a href="../index.html">Overview</a><a href="../roads/tail-of-the-dragon.html">1. Tail of the Dragon</a><a href="../roads/blue-ridge-parkway.html">2. Blue Ridge Parkway</a><a href="../roads/beartooth-highway.html">3. Beartooth Highway</a><a href="../roads/million-dollar-highway.html">4. Million Dollar Highway</a><a href="../roads/pacific-coast-highway.html">5. Pacific Coast Highway</a><a href="../roads/cherohala-skyway.html">6. Cherohala Skyway</a><a href="../roads/lolo-pass.html" class=cur>7. Lolo Pass (US 12)</a><a href="../roads/utah-scenic-byway.html">8. Utah Scenic Byway 12</a><a href="../roads/twisted-sisters.html">9. The Twisted Sisters</a><a href="../roads/iron-mountain-road.html">10. Iron Mountain Road</a></div></nav><main><section id="facts"><div class="grid facts"><div class="card"><div class="lab">Distance</div><div class="fv">136 mi</div></div><div class="card"><div class="lab">Best months</div><div class="fv">Summer, roughly June to September.</div></div><div class="card"><div class="lab">Base town</div><div class="fv">Missoula, MT (east end) or Lowell / Kooskia, ID</div></div><div class="card"><div class="lab">From Edmond, OK</div><div class="fv">1,551 mi / 26 h drive from Edmond to Missoula (OSRM).</div></div><div class="card"><div class="lab">Nearest airport</div><div class="fv">Missoula Montana Airport (MSO), about 6 mi from Missoula (OSRM).</div></div></div></section><section id="route"><h2>The route</h2><div class="rm" data-src="lolo-pass.geojson"></div>
+<dl class="kv"><dt>Start and end</dt><dd>West: Kooskia, ID. East: Lolo, MT, just south of Missoula. Lolo Pass is on the state line.</dd><dt>Distance</dt><dd>OSRM measures 136.0 mi Kooskia to Lolo, matching MotoCurve&#x27;s &quot;about 135 miles&quot;.</dd><dt>Suggested direction</dt><dd>West to east follows the Lochsa upstream to the pass; either direction rides well.</dd><dt>Riding time</dt><dd>About 3 h 20 min of riding without stops (OSRM / MotoCurve).</dd></dl></section><section id="when"><h2>When to ride, closures and fees</h2><dl class="kv"><dt>Best months</dt><dd>Summer, roughly June to September. Open all year, but the pass sees snow from fall through spring.</dd><dt>Closures</dt><dd>No seasonal gate; winter snow, ice and occasional closures.</dd><dt>Tolls, fees, permits</dt><dd>Free. No charge at the Lolo Pass Visitor Center in summer.</dd><dt>Fuel</dt><dd>Services are very limited along the river. Fill up in Kooskia or Lowell, Idaho, and in Lolo. Lochsa Lodge at Powell is a mid-route stop.</dd></dl>
+<h3>Hazards and enforcement</h3><ul><li>Long stretches with no cell signal.</li><li>Wildlife, including elk and deer.</li><li>Logging trucks.</li></ul></section><section id="stay"><h2>Where to stay: Missoula, MT (east end) or Lowell / Kooskia, ID</h2><p class="sub">Prices are estimates from the source named, seen Dec 14, 2026. Confirm bike parking when booking.</p><div class="grid cards"><article class="pc"><a class="ph" href="https://www.lochsalodge.com/" target="_blank" rel="noopener noreferrer"><img src="../images/places/lochsa.c0.webp" alt="The Lochsa River, which US 12 follows" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"><span class="tier">Mid, on the route</span><span class="pr">From $179 + tax (lochsalodge.com, seen Dec 14, 2026)</span></div><h4>Lochsa Lodge, Powell, ID</h4><p class="d">Lodge since 1929 on the Lochsa River, with restaurant and tavern. Cabins from $179 to $189/night + tax.</p><p class="cap">Pictured: The Lochsa River, which US 12 follows</p><div class="vl"><a href="https://www.lochsalodge.com/" target="_blank" rel="noopener noreferrer">lochsalodge.com</a></div><div class="cr">Photo: Original uploader was John.paul.james at en.wikipedia, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Lochsa_River.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://www.lolohotsprings.com/stay" target="_blank" rel="noopener noreferrer"><img src="../images/places/lolohs2.c1.webp" alt="Lolo Hot Springs Resort" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"><span class="tier">Mid</span><span class="pr so">No rate shown (checked Dec 14, 2026)</span></div><h4>Lolo Hot Springs Resort</h4><p class="d">Hot springs resort on US 12 west of Lolo.</p><div class="vl"><a href="https://www.lolohotsprings.com/stay" target="_blank" rel="noopener noreferrer">lolohotsprings.com</a></div><div class="cr">Photo: djembayz, CC0, <a href="https://commons.wikimedia.org/wiki/File:Lolo_Hot_Springs,_Lolo,_MT,_2011_5.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://destinationmissoula.org/" target="_blank" rel="noopener noreferrer"><img src="../images/places/missoulatown.c0.webp" alt="Caras Park, Missoula" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"><span class="tier">Mid</span><span class="pr so">No rate shown (checked Dec 14, 2026)</span></div><h4>Downtown Missoula hotels</h4><p class="d">Missoula has the widest choice of hotels, restaurants and breweries, at the east end.</p><p class="cap">Pictured: Caras Park, Missoula</p><div class="vl"><a href="https://destinationmissoula.org/" target="_blank" rel="noopener noreferrer">destinationmissoula.org</a></div><div class="cr">Photo: w_lemay, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Caras_Park,_Missoula,_MT.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article></div></section><section id="eat"><h2>Eat and drink</h2><div class="grid cards"><article class="pc"><a class="ph" href="https://www.lochsalodge.com/" target="_blank" rel="noopener noreferrer"><img src="../images/places/lochsa.c0.webp" alt="The Lochsa River, which US 12 follows" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"></div><h4>Lochsa Lodge Restaurant and Tavern</h4><p class="d">Home-cooked lodge food and Northwest beers on tap, right on the route.</p><p class="cap">Pictured: The Lochsa River, which US 12 follows</p><div class="vl"><a href="https://www.lochsalodge.com/" target="_blank" rel="noopener noreferrer">lochsalodge.com</a></div><div class="cr">Photo: Original uploader was John.paul.james at en.wikipedia, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Lochsa_River.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://www.tamarackbrewing.com/missoula" target="_blank" rel="noopener noreferrer"><img src="../images/places/missoulatown.c1.webp" alt="The Higgins Block, downtown Missoula" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"></div><h4>Missoula breweries</h4><p class="d">Downtown Missoula breweries such as Tamarack Brewing.</p><p class="cap">Pictured: The Higgins Block, downtown Missoula</p><div class="vl"><a href="https://www.tamarackbrewing.com/missoula" target="_blank" rel="noopener noreferrer">tamarackbrewing.com</a></div><div class="cr">Photo: prizrak2084, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Higgins_Block_-_Missoula.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article></div></section><section id="see"><h2>See and do nearby</h2><div class="grid cards"><article class="pc"><a class="ph" href="https://www.fs.usda.gov/r01/nezperce-clearwater/recreation/lolo-pass-visitor-center" target="_blank" rel="noopener noreferrer"><img src="../images/places/lolowalk.c0.webp" alt="Walking trail at Lolo Pass in summer" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"></div><h4>Lolo Pass Visitor Center</h4><p class="d">Lewis and Clark and Nez Perce history at the state line; 24-hour restrooms.</p><p class="cap">Pictured: Walking trail at Lolo Pass in summer</p><div class="vl"><a href="https://www.fs.usda.gov/r01/nezperce-clearwater/recreation/lolo-pass-visitor-center" target="_blank" rel="noopener noreferrer">fs.usda.gov</a></div><div class="cr">Photo: John Manard, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Lolo_Pass_walking_trail.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://visitidaho.org/things-to-do/native-american-culture/northwest-passage-scenic-byway/" target="_blank" rel="noopener noreferrer"><img src="../images/places/lochsa.c0.webp" alt="Lochsa River" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"></div><h4>Lochsa River</h4><p class="d">Wild and Scenic river paralleling US 12.</p><div class="vl"><a href="https://visitidaho.org/things-to-do/native-american-culture/northwest-passage-scenic-byway/" target="_blank" rel="noopener noreferrer">visitidaho.org</a></div><div class="cr">Photo: Original uploader was John.paul.james at en.wikipedia, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Lochsa_River.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article></div></section><section id="pair"><h2>Pair it with</h2><p>Beartooth Highway across Montana, for a Northern Rockies trip.</p><p class="pairs"> <a href="beartooth-highway.html">Guide: Beartooth Highway</a></p></section><section id="getting"><h2>Getting there</h2><dl class="kv"><dt>From Edmond, OK</dt><dd>About 1,551 mi / 26 h drive from Edmond to Missoula (OSRM).</dd><dt>Nearest airport</dt><dd>Missoula Montana Airport (MSO), about 6 mi from Missoula (OSRM).</dd></dl></section><section id="sources"><h2>Sources</h2><ul class="src"><li><a href="https://motocurve.com/motorcycle-roads/lolo-pass-us-12" target="_blank" rel="noopener noreferrer">motocurve.com</a></li><li><a href="https://www.fs.usda.gov/r01/nezperce-clearwater/recreation/lolo-pass-visitor-center" target="_blank" rel="noopener noreferrer">fs.usda.gov</a></li><li><a href="https://www.lochsalodge.com/accommodations/cabins/" target="_blank" rel="noopener noreferrer">lochsalodge.com</a></li></ul></section><div class="pn"><a href="cherohala-skyway.html">&larr; Cherohala Skyway</a><a href="../index.html">All 10 roads</a><a href="utah-scenic-byway.html">Utah Scenic Byway 12 &rarr;</a></div></main><footer><p>Research guide for a private riding group. Nothing is booked. Prices are estimates with source and date seen, not quotes. Distances are computed with OSRM or measured from OpenStreetMap route geometry. Check current road conditions before riding.</p></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="../map.js"></script></body></html>

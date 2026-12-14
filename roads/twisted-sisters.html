@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Twisted Sisters · Legendary Roads guide</title><meta name="description" content="Deep-dive riding guide to The Twisted Sisters: route, season, stays, food and nearby roads.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../map.css">
+<style>:root{--ink:#1d1b19;--mute:#5f5a54;--line:#e6e0d8;--bg:#faf7f2;--card:#fff;--accent:#8a3a1f;--accent2:#5e2a16;--sand:#f1e9dc;--warn:#b4381e;--warnbg:#fbece7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent2)}
+.rhero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#241b17}
+.rhero.big{min-height:56vh}
+.rhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rhero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.78) 100%)}
+.rhero .in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:60px 20px 30px;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.eyebrow2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:8px 0 10px}
+.rhero p{margin:0 0 6px;font-size:18px;max-width:38em}
+.rhero .where{font-size:15px;opacity:.9}
+.credit{max-width:1080px;margin:4px auto 0;padding:0 20px;font-size:11.5px;color:var(--mute)}
+.credit a{color:var(--mute)}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,247,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:8px}
+nav .in{max-width:1080px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 12px}
+nav a{white-space:nowrap;padding:12px 9px;font-size:14px;text-decoration:none;color:var(--mute)}
+nav a:hover,nav a.cur{color:var(--accent)}
+nav a.cur{font-weight:700;border-bottom:3px solid var(--accent)}
+main,.wrap{max-width:1080px;margin:0 auto;padding:8px 20px 20px}
+main{padding-bottom:56px}
+section{padding-top:32px}
+h2{font-size:26px;margin:0 0 14px}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--mute);font-size:14.5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin-top:0}
+.facts .lab{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.facts .fv{font-size:15.5px;font-weight:600;margin-top:4px}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.warn strong{color:var(--warn)}
+dl.kv{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;margin:12px 0}
+dl.kv dt{font-weight:700;color:var(--accent2)}
+dl.kv dd{margin:0}
+@media(max-width:600px){dl.kv{grid-template-columns:1fr;gap:2px}dl.kv dd{margin-bottom:8px}}
+.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.pc .ph{display:block;position:relative;aspect-ratio:3/2;background:var(--sand);overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .ph.noimg{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#efe3cf,#e0cfb0);color:#6e5430;text-align:center;padding:12px;text-decoration:none;font-weight:600}
+.pc .pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h4{margin:0;font-size:16.5px;line-height:1.25}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pc .meta:empty{display:none}
+.tier{display:inline-block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;background:var(--sand);border-radius:6px;padding:1px 7px;color:var(--accent2);font-weight:600}
+.pr{font-size:13px;color:var(--accent2);font-weight:600}
+.pr.so{color:var(--mute);font-weight:500}
+.pc .d{font-size:14px;color:#3b3b3b;margin:0}
+.pc .cap{font-size:12px;color:var(--mute);font-style:italic;margin:0}
+.pc .vl{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;word-break:break-all}
+.pc .vl a{color:var(--accent2);text-decoration:none;border-bottom:1px solid currentColor}
+.pc .cr{font-size:11px;color:var(--mute);line-height:1.3}
+.pc .cr a{color:var(--mute)}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.roadcards{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.rc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.rc img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.rc .pb{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rc h3{margin:0;font-size:19px}
+.rc h3 a{text-decoration:none;color:var(--ink)}
+.rc .d{font-size:14px;color:var(--mute);margin:0}
+dl.mini{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0;font-size:14px}
+dl.mini dt{color:var(--mute)}
+dl.mini dd{margin:0}
+.hl{font-size:13.5px;color:var(--accent2);margin:2px 0 6px}
+.btn{margin-top:auto;align-self:flex-start;background:var(--accent);color:#fff!important;text-decoration:none;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--sand)}
+.pairs a{margin-right:12px}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+ul.src{padding-left:18px;font-size:14.5px}
+footer{max-width:1080px;margin:0 auto;padding:20px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+</style></head><body><header class="rhero"><img src="../img/twisted-sisters.webp" alt="The Twisted Sisters"><div class="in"><div class="eyebrow">Legendary road 9 of 10</div><h1>The Twisted Sisters</h1><p>Three twisting ranch roads forming a roughly 100-mile loop through Camp Wood, Barksdale and Leakey.</p><p class="where">RM 335, 336 and 337, Texas Hill Country, around Leakey</p></div></header>
+<div class="credit">Photo: Larry D. Moore, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:RM337_leakey.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div><nav><div class="in"><a href="../index.html">Overview</a><a href="../roads/tail-of-the-dragon.html">1. Tail of the Dragon</a><a href="../roads/blue-ridge-parkway.html">2. Blue Ridge Parkway</a><a href="../roads/beartooth-highway.html">3. Beartooth Highway</a><a href="../roads/million-dollar-highway.html">4. Million Dollar Highway</a><a href="../roads/pacific-coast-highway.html">5. Pacific Coast Highway</a><a href="../roads/cherohala-skyway.html">6. Cherohala Skyway</a><a href="../roads/lolo-pass.html">7. Lolo Pass (US 12)</a><a href="../roads/utah-scenic-byway.html">8. Utah Scenic Byway 12</a><a href="../roads/twisted-sisters.html" class=cur>9. The Twisted Sisters</a><a href="../roads/iron-mountain-road.html">10. Iron Mountain Road</a></div></nav><main><section id="facts"><div class="grid facts"><div class="card"><div class="lab">Distance</div><div class="fv">99 mi loop</div></div><div class="card"><div class="lab">Best months</div><div class="fv">Spring (March to May) and fall (September to November).</div></div><div class="card"><div class="lab">Base town</div><div class="fv">Leakey, TX</div></div><div class="card"><div class="lab">From Edmond, OK</div><div class="fv">510 mi / 9.4 h drive from Edmond to Leakey (OSRM). The closest of the 10.</div></div><div class="card"><div class="lab">Nearest airport</div><div class="fv">San Antonio International (SAT), about 98 mi / 2.2 h to Leakey (OSRM).</div></div></div></section><section id="route"><h2>The route</h2><div class="rm" data-src="twisted-sisters.geojson"></div>
+<dl class="kv"><dt>Start and end</dt><dd>Loop starting and ending in Leakey, TX.</dd><dt>Distance</dt><dd>OSRM measures 98.9 mi for the loop Leakey, RM 337 to Camp Wood, SH 55 to Barksdale, RM 335 to SH 41, SH 41 east, RM 336 back to Leakey. Commonly rounded to about 100 miles.</dd><dt>Suggested direction</dt><dd>Counter-clockwise from Leakey (RM 337 west to Camp Wood first) uses 337&#x27;s better sight lines as a warm-up before the more demanding RM 335 (Switchback).</dd><dt>Riding time</dt><dd>About 2 h 45 min to 3.2 h of riding (OSRM estimates 3.2 h); allow a day with stops.</dd></dl></section><section id="when"><h2>When to ride, closures and fees</h2><dl class="kv"><dt>Best months</dt><dd>Spring (March to May) and fall (September to November). Summer afternoons are very hot. Open year-round.</dd><dt>Closures</dt><dd>No seasonal closures.</dd><dt>Tolls, fees, permits</dt><dd>Free. No tolls.</dd><dt>Fuel</dt><dd>Fuel in Leakey and Camp Wood; services are sparse elsewhere on the loop.</dd></dl>
+<h3>Hazards and enforcement</h3><ul><li>Deer and unfenced cattle; cattle guards, some on curves.</li><li>Loose gravel in blind corners; tight corners posted 15 to 20 mph.</li><li>Weekend traffic; law enforcement presence on approach roads such as SH 16.</li></ul></section><section id="stay"><h2>Where to stay: Leakey, TX</h2><p class="sub">Prices are estimates from the source named, seen Dec 14, 2026. Confirm bike parking when booking.</p><div class="grid cards"><article class="pc"><a class="ph" href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer"><img src="../images/places/leakeyinn.og.webp" alt="The Historic Leakey Inn" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"><span class="tier">Mid, rider pick</span><span class="pr so">No rate shown (checked Dec 14, 2026)</span></div><h4>The Historic Leakey Inn</h4><p class="d">Family- and motorcycle-friendly inn and cabins with the Back Porch Bar & Grill; two blocks from the route.</p><div class="vl"><a href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer">leakeyinn.com</a></div><div class="cr">Photo: <a href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer">leakeyinn.com</a></div></div></article><article class="pc"><a class="ph" href="https://thespringsleakey.com/motorcycle-car-bicycle-groups/" target="_blank" rel="noopener noreferrer"><img src="../images/places/leakeytown.c1.webp" alt="Real County courthouse, Leakey" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"><span class="tier">Mid, groups</span><span class="pr so">No rate shown (checked Dec 14, 2026)</span></div><h4>The Springs Retreat, Leakey</h4><p class="d">Cabins, a ranch house and a spring-fed swimming hole; markets itself to motorcycle groups.</p><p class="cap">Pictured: Real County courthouse, Leakey</p><div class="vl"><a href="https://thespringsleakey.com/motorcycle-car-bicycle-groups/" target="_blank" rel="noopener noreferrer">thespringsleakey.com</a></div><div class="cr">Photo: Billy Hathorn, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Real_County_courthouse_in_Leakey,_TX_IMG_4304.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://oakhillcabins.com/" target="_blank" rel="noopener noreferrer"><img src="../images/places/leakeytown.c1.webp" alt="Real County courthouse, Leakey" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"><span class="tier">Value</span><span class="pr">$125 to $195 (oakhillcabins.com, seen Dec 14, 2026; listing inconsistent)</span></div><h4>Oak Hill Cabins, Leakey</h4><p class="d">Five cabins on RM 337 west of Leakey, directly on the route. Listed cabin rates $125 to $195 (the page also shows peak $268 / low $240, so the listing is inconsistent).</p><p class="cap">Pictured: Real County courthouse, Leakey</p><div class="vl"><a href="https://oakhillcabins.com/" target="_blank" rel="noopener noreferrer">oakhillcabins.com</a></div><div class="cr">Photo: Billy Hathorn, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Real_County_courthouse_in_Leakey,_TX_IMG_4304.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article></div></section><section id="eat"><h2>Eat and drink</h2><div class="grid cards"><article class="pc"><a class="ph" href="https://friocanyonmotorcyclestop.com/bent-rim-grill/" target="_blank" rel="noopener noreferrer"><img src="../images/places/leakeytown.c1.webp" alt="Real County courthouse, Leakey" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"></div><h4>Bent Rim Grill at Frio Canyon Motorcycle Stop</h4><p class="d">Rider hangout about half a mile west of US 83 in Leakey.</p><p class="cap">Pictured: Real County courthouse, Leakey</p><div class="vl"><a href="https://friocanyonmotorcyclestop.com/bent-rim-grill/" target="_blank" rel="noopener noreferrer">friocanyonmotorcyclestop.com</a></div><div class="cr">Photo: Billy Hathorn, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Real_County_courthouse_in_Leakey,_TX_IMG_4304.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer"><img src="../images/places/leakeytown.c0.webp" alt="Main Street, Leakey (1973)" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"></div><h4>Back Porch Bar &amp; Grill, Leakey Inn</h4><p class="d">Bar food and live music nights (Wednesday to Friday) at the inn.</p><p class="cap">Pictured: Main Street, Leakey (1973)</p><div class="vl"><a href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer">leakeyinn.com</a></div><div class="cr">Photo: Marc St. Gil, Public domain, <a href="https://commons.wikimedia.org/wiki/File:LeakeyMainStreetStGil.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article></div></section><section id="see"><h2>See and do nearby</h2><div class="grid cards"><article class="pc"><a class="ph" href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer"><img src="../images/places/garner.c2.webp" alt="Frio River and Garner State Park" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"></div><h4>Frio River and Garner State Park</h4><p class="d">River swimming, with Garner State Park about 5 minutes from Leakey.</p><div class="vl"><a href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer">leakeyinn.com</a></div><div class="cr">Photo: Larry D. Moore, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Garner_state_park.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article><article class="pc"><a class="ph" href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer"><img src="../images/places/lostmaples.c0.webp" alt="Lost Maples State Natural Area" loading="lazy" width="800" height="533"></a><div class="pb"><div class="meta"></div><h4>Lost Maples State Natural Area</h4><p class="d">About 20 minutes from Leakey; fall color in November.</p><div class="vl"><a href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer">leakeyinn.com</a></div><div class="cr">Photo: Larry D. Moore, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Lost_Maples_Scenic_Overlook_2021.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></div></div></article></div></section><section id="pair"><h2>Pair it with</h2><p>Add RM 337 east to Vanderpool and Medina (about 35 mi each way). Big Bend is a longer West Texas extension.</p><p class="pairs"></p></section><section id="getting"><h2>Getting there</h2><dl class="kv"><dt>From Edmond, OK</dt><dd>About 510 mi / 9.4 h drive from Edmond to Leakey (OSRM). The closest of the 10.</dd><dt>Nearest airport</dt><dd>San Antonio International (SAT), about 98 mi / 2.2 h to Leakey (OSRM).</dd></dl></section><section id="sources"><h2>Sources</h2><ul class="src"><li><a href="https://www.switchback-moto.com/blog/2026-07-17-three-twisted-sisters-iconic-road" target="_blank" rel="noopener noreferrer">switchback-moto.com</a></li><li><a href="https://speedwayshelters.com/bike-blog/twisted-sisters-motorcycle-ride/" target="_blank" rel="noopener noreferrer">speedwayshelters.com</a></li><li><a href="https://leakeyinn.com/" target="_blank" rel="noopener noreferrer">leakeyinn.com</a></li><li><a href="https://oakhillcabins.com/" target="_blank" rel="noopener noreferrer">oakhillcabins.com</a></li></ul></section><div class="pn"><a href="utah-scenic-byway.html">&larr; Utah Scenic Byway 12</a><a href="../index.html">All 10 roads</a><a href="iron-mountain-road.html">Iron Mountain Road &rarr;</a></div></main><footer><p>Research guide for a private riding group. Nothing is booked. Prices are estimates with source and date seen, not quotes. Distances are computed with OSRM or measured from OpenStreetMap route geometry. Check current road conditions before riding.</p></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="../map.js"></script></body></html>
